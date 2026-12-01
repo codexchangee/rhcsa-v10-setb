@@ -5,16 +5,16 @@ bash <<'WRAP'
 #####################################
 # CONFIG
 #####################################
-REPO_URL="https://github.com/codexchangee/rhcsa-v10-seta.git"
+REPO_URL="https://github.com/codexchangee/rhcsa-v10-set2.git"
 BRANCH="main"
-SERVERA_URL="https://raw.githubusercontent.com/codexchangee/rhcsa-v10-seta/refs/heads/main/servera.sh"
-SERVERB_URL="https://raw.githubusercontent.com/codexchangee/rhcsa-v10-seta/refs/heads/main/serverb.sh"
+SERVERA_URL="https://raw.githubusercontent.com/codexchangee/rhcsa-v10-set2/refs/heads/main/servera.sh"
+SERVERB_URL="https://raw.githubusercontent.com/codexchangee/rhcsa-v10-set2/refs/heads/main/serverb.sh"
 
 HOST_A="servera"
 HOST_B="serverb"
 SERVER_SSH_USER="root"
 HTML_DIR="/var/www/html"
-NFS_DIR="/ourhome/remoteuser1"
+NFS_DIR="/ourhome/remoteuser2"
 
 TMPDIR="$(mktemp -d /tmp/runall.XXXX)"
 trap 'echo "Cleaning $TMPDIR"; rm -rf "$TMPDIR"' EXIT
@@ -94,7 +94,7 @@ fi
 echo "[5/7] Enabling and starting httpd..."
 safe_systemctl_enable_now httpd
 
-echo "[6/7] Configuring NFS export for remoteuser1..."
+echo "[6/7] Configuring NFS export for remoteuser2..."
 safe_systemctl_enable_now rpcbind
 safe_systemctl_enable_now nfs-server
 
@@ -115,7 +115,7 @@ mkdir -p "$NFS_DIR"
 chmod 777 "$NFS_DIR"
 
 # Avoid duplicate export line
-grep -qE '^[[:space:]]*/ourhome/remoteuser1[[:space:]]' /etc/exports \
+grep -qE '^[[:space:]]*/ourhome/remoteuser2[[:space:]]' /etc/exports \
   || echo "$NFS_DIR *(rw,sync)" >> /etc/exports
 
 exportfs -rv || true

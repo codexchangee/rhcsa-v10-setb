@@ -9,13 +9,13 @@ if [ "$current_hostname" != "$new_hostname" ]; then
     sed -i "s/$current_hostname/$new_hostname/g" /etc/hosts || true
 fi
 
-echo "root:password" | chpasswd
+echo "root:radiowits" | chpasswd
 
 echo "Creating specified users..."
 
 
     id bammbamm &>/dev/null || useradd -m bammbamm
-    echo "bammbamm:atenorth" | chpasswd
+    echo "bammbamm:radiowits" | chpasswd
 
 
 echo "Checking GUI installation..."

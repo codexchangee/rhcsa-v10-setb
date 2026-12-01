@@ -14,7 +14,7 @@ fi
 
 # Root password
 echo "Setting root password..."
-echo "root:atenorth" | chpasswd
+echo "root:radiowits" | chpasswd
 
 # Remove bzip2 if present
 yum remove -y bzip2 || true
@@ -54,9 +54,9 @@ printf "Welcome to RHCSA Examination\n" > /var/www/html/file3
 chcon -t user_home_t /var/www/html/file1 || true
 
 echo "Creating specified users..."
-for username in remoteuser1 aslan simone alex; do
+for username in remoteuser2 aslan simone alex; do
     id "$username" &>/dev/null || useradd "$username"
-    echo "$username:atenorth" | chpasswd
+    echo "$username:radiowits" | chpasswd
 done
 echo "Users created."
 
