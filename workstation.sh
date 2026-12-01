@@ -5,7 +5,7 @@ bash <<'WRAP'
 #####################################
 # CONFIG
 #####################################
-REPO_URL="https://github.com/codexchangee/rhcsa-v10-set2.git"
+REPO_URL="https://github.com/codexchangee/rhcsa-v10-setb.git"
 BRANCH="main"
 SERVERA_URL="https://raw.githubusercontent.com/codexchangee/rhcsa-v10-set2/refs/heads/main/servera.sh"
 SERVERB_URL="https://raw.githubusercontent.com/codexchangee/rhcsa-v10-set2/refs/heads/main/serverb.sh"
